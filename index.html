@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aprenda novos idiomas de forma simples, visual e prática com mapas mentais. Cursos de Japonês, Turco e muito mais em breve." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="📚 Aprenda Idiomas — Cursos Visuais de Idiomas" />
+  <meta property="og:description" content="Aprenda novos idiomas de forma simples, visual e prática." />
+  <meta property="og:type" content="website" />
+  <title>📚 Aprenda Idiomas — Cursos Visuais de Idiomas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================
+       RESET & BASE
+    ============================= */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --red:        #E8192C;
+      --red-dark:   #C0101F;
+      --red-light:  #ff3347;
+      --black:      #0D0D0D;
+      --dark:       #1A1A1A;
+      --dark-2:     #222222;
+      --gray:       #888888;
+      --gray-light: #F5F5F5;
+      --white:      #FFFFFF;
+      --shadow-sm:  0 2px 12px rgba(0,0,0,.08);
+      --shadow-md:  0 8px 32px rgba(0,0,0,.12);
+      --shadow-lg:  0 20px 60px rgba(0,0,0,.18);
+      --radius:     18px;
+      --radius-sm:  10px;
+      --transition: .28s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =============================
+       NOISE TEXTURE OVERLAY
+    ============================= */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =============================
+       HEADER
+    ============================= */
+    .site-header {
+      position: relative;
+      z-index: 1;
+      background: var(--black);
+      text-align: center;
+      padding: 60px 24px 56px;
+      overflow: hidden;
+    }
+
+    /* Decorative red accent behind header */
+    .site-header::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(232,25,44,.30) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .header-logo {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+    }
+
+    .header-logo span.emoji {
+      font-size: 1.1em;
+    }
+
+    .header-logo span.brand-name em {
+      font-style: normal;
+      color: var(--red);
+    }
+
+    .header-tagline {
+      position: relative;
+      font-size: clamp(.95rem, 2.5vw, 1.15rem);
+      font-weight: 400;
+      color: rgba(255,255,255,.70);
+      max-width: 480px;
+      margin: 0 auto 32px;
+      line-height: 1.65;
+    }
+
+    .btn-scroll {
+      position: relative;
+      display: inline-block;
+      padding: 13px 34px;
+      border: 1.5px solid rgba(255,255,255,.18);
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: .9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.80);
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(6px);
+      text-decoration: none;
+      letter-spacing: .3px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-scroll:hover {
+      background: rgba(255,255,255,.13);
+      color: var(--white);
+      border-color: rgba(255,255,255,.38);
+      transform: translateY(-2px);
+    }
+
+    /* =============================
+       COURSES SECTION
+    ============================= */
+    .courses-section {
+      position: relative;
+      z-index: 1;
+      padding: 56px 20px 72px;
+      background: var(--gray-light);
+    }
+
+    .courses-section-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    .section-label::before,
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 1px;
+      background: var(--red);
+      opacity: .4;
+    }
+
+    .section-title {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 700;
+      color: var(--black);
+      text-align: center;
+      margin-bottom: 44px;
+      letter-spacing: -0.4px;
+    }
+
+    /* ---- Cards Grid ---- */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 640px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ---- Card ---- */
+    .course-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Image wrapper */
+    .card-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      position: relative;
+      background: var(--dark-2);
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+
+    .course-card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    /* Badge */
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--red);
+      color: var(--white);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 50px;
+    }
+
+    /* Body */
+    .card-body {
+      padding: 24px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .card-desc {
+      font-size: .9rem;
+      font-weight: 400;
+      color: var(--gray);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 22px;
+    }
+
+    /* CTA Button */
+    .btn-access {
+      display: block;
+      width: 100%;
+      padding: 15px 20px;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      letter-spacing: .3px;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 18px rgba(232,25,44,.30);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-access::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255,255,255,.18);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width .5s ease, height .5s ease, opacity .5s ease;
+      opacity: 0;
+    }
+
+    .btn-access:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(232,25,44,.45);
+    }
+
+    .btn-access:active::after {
+      width: 300px;
+      height: 300px;
+      opacity: 0;
+    }
+
+    .btn-access:active {
+      transform: translateY(0);
+    }
+
+    /* Arrow icon inside button */
+    .btn-access svg {
+      vertical-align: middle;
+      margin-left: 6px;
+      transition: transform var(--transition);
+    }
+
+    .btn-access:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* =============================
+       FOOTER
+    ============================= */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      background: var(--black);
+      padding: 44px 24px 36px;
+      text-align: center;
+    }
+
+    .footer-soon {
+      font-size: .95rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.65);
+      margin-bottom: 6px;
+    }
+
+    .footer-soon strong {
+      color: var(--red);
+    }
+
+    .footer-divider {
+      width: 36px;
+      height: 2px;
+      background: var(--red);
+      margin: 20px auto;
+      border-radius: 4px;
+      opacity: .5;
+    }
+
+    .footer-copy {
+      font-size: .78rem;
+      color: rgba(255,255,255,.30);
+      letter-spacing: .3px;
+    }
+
+    /* =============================
+       FLOATING PULSE (decoration)
+    ============================= */
+    @keyframes pulse-ring {
+      0%   { transform: scale(.9); opacity: .6; }
+      70%  { transform: scale(1.2); opacity: 0; }
+      100% { transform: scale(.9); opacity: 0; }
+    }
+
+    /* =============================
+       SCROLL REVEAL ANIMATION
+    ============================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger for cards */
+    .reveal:nth-child(2) { transition-delay: .12s; }
+
+    /* =============================
+       MOBILE TWEAKS
+    ============================= */
+    @media (max-width: 480px) {
+      .site-header { padding: 48px 20px 44px; }
+      .card-body    { padding: 20px 20px 24px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================
+       HEADER
+  ========================= -->
+  <header class="site-header" id="top">
+    <div class="header-logo">
+      <span class="emoji">📚</span>
+      <span class="brand-name">Aprenda <em>Idiomas</em></span>
+    </div>
+    <p class="header-tagline">
+      Aprenda novos idiomas de forma simples, visual e prática.
+    </p>
+    <a class="btn-scroll" href="#cursos" aria-label="Ver cursos disponíveis">
+      Escolha um curso abaixo ↓
+    </a>
+  </header>
+
+  <!-- ========================
+       COURSES SECTION
+  ========================= -->
+  <section class="courses-section" id="cursos" aria-label="Cursos disponíveis">
+    <div class="courses-section-inner">
+
+      <p class="section-label">Cursos disponíveis</p>
+      <h1 class="section-title">Escolha seu idioma e comece agora</h1>
+
+      <div class="cards-grid">
+
+        <!-- ---- CARD 1: Japonês ---- -->
+        <article class="course-card reveal" aria-label="Curso de Japonês">
+          <div class="card-img-wrap">
+            <img
+              src="https://i.imgur.com/2QYxXY5.jpeg"
+              alt="Curso de Japonês — Mapas Mentais"
+              loading="eager"
+              decoding="async"
+            />
+            <span class="card-badge">Destaque</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">🇯🇵 Japonês</h2>
+            <p class="card-desc">
+              Mais de 360 mapas mentais para aprender japonês de forma visual, rápida e sem decoreba.
+            </p>
+            <a
+              id="btn-japones"
+              class="btn-access"
+              href="https://aprendajapones360mapas.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Acessar curso de Japonês"
+            >
+              Acessar Curso
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- ---- CARD 2: Turco ---- -->
+        <article class="course-card reveal" aria-label="Curso de Turco">
+          <div class="card-img-wrap">
+            <img
+              src="https://i.imgur.com/j8Xn0XQ.jpeg"
+              alt="Curso de Turco — Mapas Mentais"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">🇹🇷 Turco</h2>
+            <p class="card-desc">
+              Aprenda turco com mais de 360 mapas mentais organizados para acelerar sua memorização.
+            </p>
+            <a
+              id="btn-turco"
+              class="btn-access"
+              href="https://aprendaturco360mapas.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Acessar curso de Turco"
+            >
+              Acessar Curso
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+      </div><!-- /cards-grid -->
+    </div>
+  </section>
+
+  <!-- ========================
+       FOOTER
+  ========================= -->
+  <footer class="site-footer" id="rodape">
+    <p class="footer-soon">
+      🌍 <strong>Novos idiomas</strong> serão adicionados em breve.
+    </p>
+    <div class="footer-divider" aria-hidden="true"></div>
+    <p class="footer-copy">© 2026 Aprenda Idiomas. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- ========================
+       JAVASCRIPT
+  ========================= -->
+  <script>
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Smooth scroll for header CTA
+    document.querySelector('.btn-scroll').addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector('#cursos');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  </script>
+
+</body>
+</html>
